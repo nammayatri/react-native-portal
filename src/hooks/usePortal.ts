@@ -18,7 +18,7 @@ export const usePortal = (hostName: string = 'root') => {
       hostName: hostName,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [dispatch, hostName]);
 
   const deregisterHost = useCallback(() => {
     dispatch({
@@ -36,7 +36,7 @@ export const usePortal = (hostName: string = 'root') => {
       node,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [dispatch, hostName]);
 
   const removePortal = useCallback((name: string) => {
     dispatch({
@@ -45,7 +45,7 @@ export const usePortal = (hostName: string = 'root') => {
       portalName: name,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [dispatch, hostName]);
   //#endregion
 
   return {
